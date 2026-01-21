@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Power Load Risk Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>GridSecure AI</span>
+            </div>
+            <h1>Smart Power Load Analyzer</h1>
+            <p>Advanced electrical grid stress assessment & risk mitigation.</p>
+        </header>
+
+        <main>
+            <!-- Input Card -->
+            <div class="card input-section">
+                <h2>Analysis Parameters</h2>
+                <form id="analyzerForm">
+                    <div class="form-group">
+                        <label for="areaName">Area / Feeder ID</label>
+                        <input type="text" id="areaName" placeholder="e.g. Substation Alpha-1" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="currentLoad">Current Load (MW)</label>
+                            <input type="number" id="currentLoad" step="0.1" placeholder="0.0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ratedCapacity">Max Capacity (MW)</label>
+                            <input type="number" id="ratedCapacity" step="0.1" placeholder="0.0" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="weather">Weather Condition</label>
+                            <div class="select-wrapper">
+                                <select id="weather" required>
+                                    <option value="Normal">Normal</option>
+                                    <option value="Hot">Hot</option>
+                                    <option value="Extreme Heat">Extreme Heat</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeOfDay">Time Period</label>
+                            <div class="select-wrapper">
+                                <select id="timeOfDay" required>
+                                    <option value="Off-Peak">Off-Peak</option>
+                                    <option value="Normal" selected>Normal</option>
+                                    <option value="Peak">Peak</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="analyze-btn">Generate AI Risk Report</button>
+                </form>
+            </div>
+
+            <!-- Result Card -->
+            <div id="resultSection" class="card result-section hidden">
+                <div class="result-header">
+                    <h2>Live Risk Assessment</h2>
+                    <span id="riskBadge" class="badge">Safe</span>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric-item">
+                        <span class="label">Grid Utilization</span>
+                        <span id="utilizationValue" class="value">0%</span>
+                        <div class="progress-bar-bg">
+                            <div id="progressBar" class="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-insight">
+                    <h3><span class="icon">🤖</span> AI Diagnosis</h3>
+                    <p id="aiExplanation">Awaiting input for analysis...</p>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Strategic Recommendations</h3>
+                    <ul id="recommendationList">
+                        <!-- Items populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
